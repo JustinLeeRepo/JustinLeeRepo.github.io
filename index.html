@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Justin Lee, iOS engineer</title>
+<meta name="description" content="iOS engineer with ten years shipping Swift apps at Uber Eats, Evernote and Angel Studios. Built the iOS MVP at Minion.AI, acquired by Perplexity, and three apps of his own on the App Store.">
+<meta name="color-scheme" content="light dark">
+<style>
+  :root {
+    --bg: #faf9f6; --card: #ffffff; --text: #17171b; --muted: #5c5c66; --line: #e5e3dd;
+    --accent: #1d5bd0; --accent-soft: #e8effc; --shadow: 0 1px 2px rgba(20, 20, 30, .05), 0 12px 32px rgba(20, 20, 30, .06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d0d10; --card: #15151a; --text: #f1f1f3; --muted: #a2a2ad; --line: #27272e;
+      --accent: #86adff; --accent-soft: #18233d; --shadow: none;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible, .button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  header.top { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; font-size: 15px; }
+  header.top .name { font-weight: 650; color: var(--text); }
+  header.top nav a { color: var(--muted); margin-left: 22px; }
+
+  .hero { padding: 72px 0 64px; }
+  .hero h1 { font-size: clamp(42px, 7.4vw, 84px); line-height: 1.02; letter-spacing: -0.035em; font-weight: 720; margin: 0 0 22px; }
+  .hero h1 span { color: var(--muted); }
+  .hero p { font-size: clamp(19px, 2.2vw, 23px); line-height: 1.45; max-width: 760px; margin: 0 0 30px; color: var(--text); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .button { display: inline-block; padding: 11px 18px; border-radius: 999px; font-size: 16px; font-weight: 560; border: 1px solid var(--line); background: var(--card); color: var(--text); }
+  .button.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .button:hover { text-decoration: none; border-color: var(--muted); }
+
+  h2 { font-size: 14px; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); font-weight: 620; margin: 0 0 22px; }
+  section { padding: 34px 0 30px; border-top: 1px solid var(--line); }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 30px; box-shadow: var(--shadow); margin-bottom: 22px; }
+  .card h3 { font-size: 27px; letter-spacing: -0.02em; line-height: 1.15; margin: 0 0 6px; font-weight: 680; }
+  .card .role { color: var(--muted); font-size: 15.5px; margin: 0 0 16px; }
+  .card p { margin: 0 0 14px; max-width: 700px; }
+  .badge { display: inline-block; font-size: 13px; font-weight: 620; padding: 4px 11px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); margin-bottom: 14px; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 22px 0 4px; padding: 0; list-style: none; }
+  .stats li { border-top: 1px solid var(--line); padding-top: 12px; }
+  .stats b { display: block; font-size: 30px; letter-spacing: -0.03em; font-weight: 700; line-height: 1.1; }
+  .stats span { color: var(--muted); font-size: 14.5px; }
+
+  .app { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: center; }
+  .app .title { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+  .app .title img { width: 58px; height: 58px; border-radius: 13px; border: 1px solid var(--line); }
+  .app .title h3 { margin: 0; }
+  .app .title .role { margin: 2px 0 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; padding: 0; margin: 4px 0 18px; list-style: none; }
+  .chips li { font-size: 13.5px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; }
+  .shots { display: flex; gap: 12px; justify-content: flex-end; }
+  .shots img { width: 172px; height: auto; flex: none; border-radius: 20px; border: 1px solid var(--line); display: block; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .two .card { margin-bottom: 0; }
+
+  .jobs { list-style: none; padding: 0; margin: 0; }
+  .jobs li { display: grid; grid-template-columns: 190px 1fr; gap: 20px; padding: 16px 0; border-top: 1px solid var(--line); }
+  .jobs li:first-child { border-top: 0; padding-top: 0; }
+  .jobs .when { color: var(--muted); font-size: 15.5px; font-variant-numeric: tabular-nums; }
+  .jobs b { font-weight: 650; }
+  .jobs p { margin: 4px 0 0; color: var(--muted); max-width: 680px; }
+
+  .skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px 40px; margin: 0; }
+  .skills dt { font-weight: 650; margin-bottom: 3px; }
+  .skills dd { margin: 0; color: var(--muted); }
+
+  footer { border-top: 1px solid var(--line); padding: 44px 0 70px; }
+  footer h2 { margin-bottom: 12px; }
+  footer .big { font-size: clamp(24px, 3.4vw, 36px); letter-spacing: -0.02em; font-weight: 680; line-height: 1.2; margin: 0 0 18px; }
+  footer small { display: block; color: var(--muted); margin-top: 34px; font-size: 14px; }
+
+  @media (max-width: 820px) {
+    .hero { padding: 44px 0 44px; }
+    .app { grid-template-columns: 1fr; gap: 22px; }
+    .shots { justify-content: flex-start; overflow-x: auto; padding-bottom: 6px; }
+    .shots img { width: 150px; }
+    .two { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .jobs li { grid-template-columns: 1fr; gap: 2px; }
+    .skills { grid-template-columns: 1fr; }
+    .card { padding: 22px; border-radius: 18px; }
+    header.top nav a:first-child { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <a class="name" href="#top">Justin Lee</a>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <h1>Justin Lee<br><span>iOS engineer</span></h1>
+      <p>Ten years shipping Swift apps at Uber Eats, Evernote and Angel Studios. I built the iOS MVP at Minion.AI, which Perplexity acquired, and three apps of my own that are on the App Store today.</p>
+      <div class="actions">
+        <a class="button primary" href="mailto:JustinJaeLee8@gmail.com">Email me</a>
+        <a class="button" href="Justin-Lee-iOS-Engineer-Resume.pdf">Resume (PDF)</a>
+        <a class="button" href="https://apps.apple.com/us/developer/justin-lee/id1707191648">My apps on the App Store</a>
+      </div>
+    </div>
+
+    <section id="work" aria-labelledby="work-h">
+      <h2 id="work-h">Work</h2>
+
+      <article class="card">
+        <h3>A native rewrite of Angel’s iPhone and iPad app</h3>
+        <p class="role">Angel Studios · 2026 · Swift, UIKit, RIBs, Swift 6</p>
+        <p>I rebuilt Angel’s React Native streaming app in Swift and UIKit on my own, from first commit to TestFlight, and reached feature parity with the live app in under three weeks.</p>
+        <p>It has its own video player (HLS, FairPlay DRM, Picture in Picture, AirPlay, Chromecast), offline downloads, Stripe checkout and RevenueCat subscriptions, natural-language search on an on-device LLM, and layouts for iPhone, iPad and foldables.</p>
+        <ul class="stats">
+          <li><b>1,000+</b><span>commits</span></li>
+          <li><b>6,100+</b><span>unit tests</span></li>
+          <li><b>18</b><span>localizations</span></li>
+          <li><b>&lt; 3 weeks</b><span>to feature parity</span></li>
+        </ul>
+      </article>
+
+      <div class="two">
+        <article class="card">
+          <span class="badge">Acquired by Perplexity</span>
+          <h3>Minion.AI</h3>
+          <p class="role">Lead iOS engineer</p>
+          <p>I built the MVP that preceded Perplexity Comet: a picture-in-picture browser, native Markdown rendering, ad blocking, notifications, analytics, and the CI/CD pipeline that shipped it.</p>
+        </article>
+        <article class="card">
+          <h3>Uber Eats</h3>
+          <p class="role">Software engineer, iOS · 2018 to 2020</p>
+          <p>Large orders with multiple couriers on the map, ordering from several restaurants at once, the deep link from McDonald’s global app, and accessibility work that earned Uber Eats WCAG 2.0 compliance.</p>
+        </article>
+      </div>
+
+      <article class="card app" style="margin-top: 22px">
+        <div>
+          <div class="title">
+            <img src="assets/milamaps-icon.jpg" alt="" width="58" height="58">
+            <div><h3>Mila Maps</h3><p class="role">Designed and built solo · 2025</p></div>
+          </div>
+          <p>Long-press any spot on a map to ask for a video of it, and someone standing there answers with one. A map, a 60 fps camera, a feed you swipe through, comments, notifications, moderation, and the backend.</p>
+          <ul class="chips"><li>SwiftUI</li><li>AVFoundation</li><li>MapKit</li><li>Supabase</li><li>PostGIS</li></ul>
+          <a class="button" href="https://apps.apple.com/us/app/mila-maps/id6747472776">View on the App Store</a>
+        </div>
+        <div class="shots">
+          <img src="assets/milamaps-2.jpg" alt="Mila Maps: a map with a pin being set on the Golden Gate Bridge" width="175" height="380" loading="lazy">
+          <img src="assets/milamaps-3.jpg" alt="Mila Maps: a request pin with videos filmed at that spot" width="175" height="380" loading="lazy">
+          <img src="assets/milamaps-1.jpg" alt="Mila Maps: a full-screen video in the feed" width="175" height="380" loading="lazy">
+        </div>
+      </article>
+
+      <article class="card app">
+        <div>
+          <div class="title">
+            <img src="assets/greef-icon.jpg" alt="" width="58" height="58">
+            <div><h3>Greef</h3><p class="role">Designed and built solo · 2025</p></div>
+          </div>
+          <p>A place to write about a loss and to read people who understand it. Posts, replies and a profile that honors the one you lost.</p>
+          <ul class="chips"><li>SwiftUI</li><li>Combine</li><li>async/await</li><li>PostgreSQL</li></ul>
+          <a class="button" href="https://apps.apple.com/us/app/greef/id6740743153">View on the App Store</a>
+        </div>
+        <div class="shots">
+          <img src="assets/greef-1.jpg" alt="Greef: a post with replies from other people" width="175" height="380" loading="lazy">
+          <img src="assets/greef-3.jpg" alt="Greef: a post about a loss" width="175" height="380" loading="lazy">
+          <img src="assets/greef-4.jpg" alt="Greef: a profile honoring a loved one" width="175" height="380" loading="lazy">
+        </div>
+      </article>
+
+      <article class="card app">
+        <div>
+          <div class="title">
+            <img src="assets/pmail-icon.jpg" alt="" width="58" height="58">
+            <div><h3>Pmail</h3><p class="role">Designed and built solo · 2023</p></div>
+          </div>
+          <p>A video journal of walks with my dog, Mila. A custom 60 fps camera, a trim timeline, clips stitched together without re-encoding, and a map of where each one was filmed.</p>
+          <ul class="chips"><li>UIKit</li><li>RIBs</li><li>RxSwift</li><li>AVFoundation</li><li>MapKit</li></ul>
+          <a class="button" href="https://apps.apple.com/us/app/pmail/id6466303913">View on the App Store</a>
+        </div>
+        <div class="shots">
+          <img src="assets/pmail-1.jpg" alt="Pmail: the sign-in screen with Mila" width="214" height="380" loading="lazy">
+          <img src="assets/pmail-2.jpg" alt="Pmail: a video of a walk with its place on the map" width="214" height="380" loading="lazy">
+          <img src="assets/pmail-3.jpg" alt="Pmail: the trim timeline over a clip" width="214" height="380" loading="lazy">
+        </div>
+      </article>
+    </section>
+
+    <section id="experience" aria-labelledby="exp-h">
+      <h2 id="exp-h">Experience</h2>
+      <ul class="jobs">
+        <li><span class="when">2026 to now</span><div><b>Angel Studios</b> · Software engineer, iOS, tvOS and visionOS
+          <p>The Angel streaming app for Apple TV, Vision Pro, iPhone and iPad in SwiftUI, and its Kotlin backend service.</p></div></li>
+        <li><span class="when">2021 to now</span><div><b>Independent consulting</b> · iOS
+          <p>Client apps from concept to App Store launch: Minion.AI, Apple Pay for Supreme New York, a move to the Plaid Link SDK, and my own apps.</p></div></li>
+        <li><span class="when">2018 to 2020</span><div><b>Uber</b> · Software engineer, iOS, Uber Eats
+          <p>Order tracking, multi-restaurant ordering and delivery handoff in a large, multi-module Swift codebase.</p></div></li>
+        <li><span class="when">2016 to 2018</span><div><b>Evernote</b> · Software engineer, macOS
+          <p>The macOS client in Objective-C and C++: sync, data stores and performance.</p></div></li>
+        <li><span class="when">2016</span><div><b>AppLovin</b> · iOS SDK software engineer</div></li>
+        <li><span class="when">2015</span><div><b>UC Davis</b> · B.S. Computer Science</div></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="skills-h">
+      <h2 id="skills-h">What I work in</h2>
+      <dl class="skills">
+        <div><dt>Languages and frameworks</dt><dd>Swift, SwiftUI, UIKit, Combine, Swift concurrency, Objective-C/C++, Kotlin, TypeScript</dd></div>
+        <div><dt>Video and camera</dt><dd>AVFoundation capture, playback and editing, HLS, FairPlay DRM, offline downloads, WebRTC</dd></div>
+        <div><dt>Payments</dt><dd>Stripe, Apple Pay, Plaid, StoreKit 2 and RevenueCat subscriptions</dd></div>
+        <div><dt>AI</dt><dd>On-device LLM search with Apple Foundation Models, coding-agent workflows with Claude Code</dd></div>
+        <div><dt>Platforms</dt><dd>iOS, iPadOS, tvOS, visionOS, macOS, CarPlay, widgets and Live Activities</dd></div>
+        <div><dt>Backend and tooling</dt><dd>PostgreSQL and Supabase, Firebase, GraphQL, GitHub Actions, TestFlight, Datadog</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <h2>Contact</h2>
+    <p class="big">The fastest way to reach me is email.</p>
+    <div class="actions">
+      <a class="button primary" href="mailto:JustinJaeLee8@gmail.com">JustinJaeLee8@gmail.com</a>
+      <a class="button" href="Justin-Lee-iOS-Engineer-Resume.pdf">Resume (PDF)</a>
+    </div>
+    <small>© 2026 Justin Lee</small>
+  </footer>
+
+</div>
+</body>
+</html>
