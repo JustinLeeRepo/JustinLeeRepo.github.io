@@ -70,8 +70,15 @@
   .player-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 26px 0 0; }
   .player-shots figure { margin: 0; }
   .player-shots img { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid var(--line); background: #000; }
+  .player-shots .wide { grid-column: 1 / -1; }
+  .player-shots video { display: block; border-radius: 14px; border: 1px solid var(--line); background: #000; }
+  .tall-row { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; }
+  .tall-row figure { flex: none; max-width: 100%; }
+  .tall-row img, .tall-row video { height: 560px; width: auto; max-width: 100%; }
+  .tall-row figcaption { max-width: 280px; }
+  .card code { font: 15px ui-monospace, SFMono-Regular, Menlo, monospace; }
   .player-shots figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; line-height: 1.4; }
-  .credit { font-size: 13px; color: var(--muted); margin: 14px 0 0; }
+  .card .credit { font-size: 13px; color: var(--muted); margin: 22px 0 0; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
   .two .card { margin-bottom: 0; }
 
@@ -98,6 +105,7 @@
     .shots img { width: 150px; }
     .two { grid-template-columns: 1fr; }
     .player-shots { grid-template-columns: 1fr; }
+    .tall-row img, .tall-row video { height: auto; width: 100%; max-width: 300px; }
     .stats { grid-template-columns: repeat(2, 1fr); }
     .jobs li { grid-template-columns: 1fr; gap: 2px; }
     .skills { grid-template-columns: 1fr; }
@@ -142,24 +150,30 @@
           <li><b>&lt; 3 weeks</b><span>to feature parity</span></li>
         </ul>
         <div class="player-shots">
-          <figure>
-            <img src="assets/player-iphone-landscape.jpg" alt="The video player full screen on an iPhone, paused, with its controls showing" width="1400" height="644" loading="lazy">
-            <figcaption>iPhone, full screen: brightness at the left, volume at the top, and speed, audio, subtitles and fill in capsules.</figcaption>
+          <figure class="wide">
+            <img src="assets/player-iphone-scrub.jpg" alt="The video player full screen on an iPhone, its seek bar held at 7:49 with a preview of that frame above the thumb" width="1600" height="736" loading="lazy">
+            <figcaption>iPhone, full screen, scrubbing: the preview over the thumb is the frame at 7:49, drawn by a second muted player on the same stream, so HLS and FairPlay titles preview as they play.</figcaption>
           </figure>
-          <figure>
-            <img src="assets/player-duo-landscape.jpg" alt="The video player full screen on a folded iPhone Duo, paused, with its controls showing" width="1400" height="962" loading="lazy">
-            <figcaption>iPhone Duo, folded and turned: the same controls on the outer display.</figcaption>
-          </figure>
-          <figure>
-            <img src="assets/player-iphone-portrait.jpg" alt="The video player at the top of its page on an iPhone, paused, with its controls showing" width="900" height="772" loading="lazy">
-            <figcaption>iPhone, upright on the title’s page.</figcaption>
-          </figure>
-          <figure>
-            <img src="assets/player-duo-portrait.jpg" alt="The video player upright on a folded iPhone Duo, with Close in the side column beside it" width="900" height="424" loading="lazy">
-            <figcaption>iPhone Duo, folded: Close moves into the Duo’s side column, beside the clock.</figcaption>
+          <div class="tall-row">
+            <figure>
+              <video src="assets/discover-card-zoom.mp4" poster="assets/discover-card-zoom-poster.jpg" width="520" height="1132" autoplay muted loop playsinline preload="metadata" aria-label="Recording of Discover on an iPhone: a title card opens into its page and closes back into the card"></video>
+              <figcaption>Discover: a card opens into its title’s page through a blur and closes back into the card.</figcaption>
+            </figure>
+          </div>
+        </div>
+        <p class="credit">Video in the player screenshots: Big Buck Bunny, © Blender Foundation, <a href="https://peach.blender.org">peach.blender.org</a>, CC BY 3.0. Titles and artwork in the Discover recording © Angel Studios.</p>
+      </article>
+
+      <article class="card">
+        <h3>A custom video player for Angel’s Guild on Apple TV</h3>
+        <p class="role">Angel Studios · 2026 · Swift, SwiftUI, AVFoundation, tvOS</p>
+        <p>Guild members watch Angel’s upcoming titles and vote on them. The tvOS system player can’t take Angel’s 2026 player design, so I built this player’s controls from scratch on <code>AVPlayerLayer</code>: the vote chips, a scrubber you swipe or turn on the Siri Remote’s clickpad ring, click and hold to scan at 2×, 4× and 8×, Now Playing and Siri commands, a subtitle and audio picker, and VoiceOver, in 16 languages.</p>
+        <div class="player-shots">
+          <figure class="wide">
+            <img src="assets/guild-player-tv.jpg" alt="The Guild voting player on Apple TV, with the title at the top left, a row of chips led by Cast Your Vote, and a scrubber at 4:15 of 9:56" width="1600" height="900" loading="lazy">
+            <figcaption>Apple TV: Cast Your Vote, Skip Video, Restart, Subtitles &amp; Audio and Project Info over the custom scrubber. Video: Big Buck Bunny, © Blender Foundation, CC BY 3.0.</figcaption>
           </figure>
         </div>
-        <p class="credit">Video in the screenshots: Big Buck Bunny, © Blender Foundation, <a href="https://peach.blender.org">peach.blender.org</a>, CC BY 3.0.</p>
       </article>
 
       <div class="two">
@@ -268,5 +282,10 @@
   </footer>
 
 </div>
+<script>
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.querySelectorAll("video[autoplay]").forEach(v => { v.removeAttribute("autoplay"); v.pause(); v.controls = true; });
+  }
+</script>
 </body>
 </html>
