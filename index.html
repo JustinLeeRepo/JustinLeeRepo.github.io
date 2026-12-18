@@ -67,6 +67,11 @@
   .shots { display: flex; gap: 12px; justify-content: flex-end; }
   .shots img { width: 172px; height: auto; flex: none; border-radius: 20px; border: 1px solid var(--line); display: block; }
 
+  .player-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 26px 0 0; }
+  .player-shots figure { margin: 0; }
+  .player-shots img { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid var(--line); background: #000; }
+  .player-shots figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; line-height: 1.4; }
+  .credit { font-size: 13px; color: var(--muted); margin: 14px 0 0; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
   .two .card { margin-bottom: 0; }
 
@@ -92,6 +97,7 @@
     .shots { justify-content: flex-start; overflow-x: auto; padding-bottom: 6px; }
     .shots img { width: 150px; }
     .two { grid-template-columns: 1fr; }
+    .player-shots { grid-template-columns: 1fr; }
     .stats { grid-template-columns: repeat(2, 1fr); }
     .jobs li { grid-template-columns: 1fr; gap: 2px; }
     .skills { grid-template-columns: 1fr; }
@@ -135,6 +141,25 @@
           <li><b>18</b><span>localizations</span></li>
           <li><b>&lt; 3 weeks</b><span>to feature parity</span></li>
         </ul>
+        <div class="player-shots">
+          <figure>
+            <img src="assets/player-iphone-landscape.jpg" alt="The video player full screen on an iPhone, paused, with its controls showing" width="1400" height="644" loading="lazy">
+            <figcaption>iPhone, full screen: brightness at the left, volume at the top, and speed, audio, subtitles and fill in capsules.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/player-duo-landscape.jpg" alt="The video player full screen on a folded iPhone Duo, paused, with its controls showing" width="1400" height="962" loading="lazy">
+            <figcaption>iPhone Duo, folded and turned: the same controls on the outer display.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/player-iphone-portrait.jpg" alt="The video player at the top of its page on an iPhone, paused, with its controls showing" width="900" height="772" loading="lazy">
+            <figcaption>iPhone, upright on the title’s page.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/player-duo-portrait.jpg" alt="The video player upright on a folded iPhone Duo, with Close in the side column beside it" width="900" height="424" loading="lazy">
+            <figcaption>iPhone Duo, folded: Close moves into the Duo’s side column, beside the clock.</figcaption>
+          </figure>
+        </div>
+        <p class="credit">Video in the screenshots: Big Buck Bunny, © Blender Foundation, <a href="https://peach.blender.org">peach.blender.org</a>, CC BY 3.0.</p>
       </article>
 
       <div class="two">
