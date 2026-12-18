@@ -71,7 +71,7 @@
   .player-shots figure { margin: 0; }
   .player-shots img { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid var(--line); background: #000; }
   .player-shots .wide { grid-column: 1 / -1; }
-  .player-shots video { display: block; border-radius: 14px; border: 1px solid var(--line); background: #000; }
+  .player-shots video { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); background: #000; }
   .tall-row { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; }
   .tall-row figure { flex: none; max-width: 100%; }
   .tall-row img, .tall-row video { height: 560px; width: auto; max-width: 100%; }
@@ -151,8 +151,16 @@
         </ul>
         <div class="player-shots">
           <figure class="wide">
-            <img src="assets/player-iphone-scrub.jpg" alt="The video player full screen on an iPhone, paused at 4:09, its seek bar held at 3:00 with a preview of that frame above the thumb, and Close, AirPlay, volume, speed, audio, subtitles, fill and full screen around it" width="1600" height="736" loading="lazy">
-            <figcaption>iPhone, full screen, scrubbing: the preview over the thumb is the frame at 3:00, drawn by a second muted player on the same stream, so HLS and FairPlay titles preview as they play. The title and the middle buttons step aside for it.</figcaption>
+            <img src="assets/player-iphone-full.jpg" alt="The video player full screen on an iPhone, paused at 4:09, with Close, AirPlay, volume, brightness, the title, skip back, play, skip forward, the time, speed, audio, subtitles, fill and full screen showing" width="1600" height="736" loading="lazy">
+            <figcaption>iPhone, full screen and paused: brightness at the left, volume at the top, and speed, audio, subtitles and fill in capsules.</figcaption>
+          </figure>
+          <figure>
+            <video src="assets/player-scrub.mp4" poster="assets/player-scrub-poster.jpg" width="1280" height="588" autoplay muted loop playsinline preload="metadata" aria-label="Recording: the seek bar is dragged back from 4:09 to 1:10 with a preview of each frame above the thumb, then let go"></video>
+            <figcaption>Scrubbing: the preview over the thumb comes from a second muted player on the same stream, so HLS and FairPlay titles preview as they play. The title and middle buttons step aside for it.</figcaption>
+          </figure>
+          <figure>
+            <video src="assets/player-gestures.mp4" poster="assets/player-gestures-poster.jpg" width="1280" height="588" autoplay muted loop playsinline preload="metadata" aria-label="Recording: a finger held on the video plays it at 2×, then a pinch fills the screen, zooms in further, and pinches back to fit"></video>
+            <figcaption>Gestures: hold for 2×, pinch to fill the screen and zoom up to 4×, pinch back to fit.</figcaption>
           </figure>
           <div class="tall-row">
             <figure>
